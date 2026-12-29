@@ -234,10 +234,81 @@
   .quiz-feedback.wrong{background:#fdecea; border:2px solid var(--danger); color:#5f1410}
   @media (prefers-color-scheme: dark){ .quiz-feedback.wrong{background:#3a1714; color:#f3c1bc} }
   .modal-close-row{display:flex; justify-content:space-between; align-items:center; gap:12px}
+
+  /* ---------- Feedback ---------- */
+  .feedback-card{border:2px solid var(--navy); background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 22px; margin-top:16px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
+  .feedback-card h3{font-size:1.3rem}
+  .feedback-card p{margin:4px 0 0; color:var(--muted)}
+  .fb-lesson{background:var(--gold-soft); color:var(--gold-ink); font-weight:800; border-radius:10px; padding:10px 14px; margin:12px 0 18px; overflow-wrap:anywhere}
+  .fb-field{margin:18px 0}
+  .fb-field>label,.fb-field legend{font-weight:800; display:block; margin-bottom:8px; padding:0}
+  .fb-field fieldset{border:0; margin:0; padding:0}
+  .fb-ratings{display:flex; flex-wrap:wrap; gap:10px}
+  .fb-rating{flex:1 1 150px; display:flex; align-items:center; gap:10px; min-height:56px; padding:10px 14px; border:2px solid var(--line); border-radius:12px; cursor:pointer; font-weight:700}
+  .fb-rating:has(input:checked){border-color:var(--gold); background:var(--warn-bg); color:var(--warn-ink)}
+  .fb-rating input{width:26px; height:26px; accent-color:var(--navy); flex:0 0 auto}
+  .fb-input{width:100%; font:inherit; font-size:1.05rem; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:12px; padding:12px 14px}
+  textarea.fb-input{min-height:150px; resize:vertical}
+  .fb-status{display:none; margin-top:16px; border-radius:12px; padding:14px 16px; font-size:1.04rem}
+  .fb-status.show{display:block}
+  .fb-status.ok{background:var(--ok-bg); border:2px solid var(--ok)}
+  .fb-status.warn{background:var(--warn-bg); border:2px solid var(--warn-line); color:var(--warn-ink)}
+  .fb-status.err{background:#fdecea; border:2px solid var(--danger); color:#5f1410}
+  @media (prefers-color-scheme: dark){ .fb-status.err{background:#3a1714; color:#f3c1bc} }
+  .fb-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:20px}
+  .fb-actions .btn{flex:1 1 180px; justify-content:center}
+
+  /* ---------- Practice screens (mockups) ---------- */
+  .practice{border:2px solid var(--gold); background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:16px; overflow:hidden}
+  .practice>summary{cursor:pointer; list-style:none; min-height:64px; display:flex; align-items:center; gap:12px; padding:16px 20px; font-family:Georgia,serif; font-size:1.28rem; font-weight:700; color:var(--navy-ink); background:var(--warn-bg)}
+  @media (prefers-color-scheme: dark){ .practice>summary{color:#f2e8cd} }
+  .practice>summary::-webkit-details-marker{display:none}
+  .practice>summary .practice-arrow{margin-left:auto; color:var(--gold-ink); font-size:1.4rem; transition:transform .2s ease}
+  .practice[open]>summary .practice-arrow{transform:rotate(90deg)}
+  .practice-body{padding:18px}
+  @media (max-width:560px){ .practice-body{padding:12px} .practice>summary{padding:14px 16px; font-size:1.15rem} }
+  .mock{border:2px solid var(--navy); border-radius:14px; overflow:hidden; background:var(--card)}
+  .mock-bar{background:var(--navy); color:#fff; padding:12px 16px; display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline}
+  .mock-bar strong{font-size:1.08rem}
+  .mock-bar span{color:#dbe4f2; font-size:.95rem}
+  .mock-hint{background:var(--warn-bg); color:var(--warn-ink); border-bottom:2px solid var(--warn-line); padding:10px 16px; font-size:1rem}
+  .mock-screen{padding:18px 16px}
+  .mock-screen h4{font-family:Georgia,serif; font-size:1.3rem; color:var(--navy-ink); margin:0 0 8px}
+  @media (prefers-color-scheme: dark){ .mock-screen h4{color:#f2e8cd} }
+  .mock-screen p{margin:8px 0}
+  .mock-field{margin:14px 0}
+  .mock-field label{font-weight:800; display:block; margin-bottom:6px}
+  .mock-input{width:100%; min-height:54px; font:inherit; font-size:1.05rem; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:10px; padding:10px 14px}
+  textarea.mock-input{min-height:110px; resize:vertical}
+  .mock-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  .mock-status{display:none; margin-top:14px; border-radius:10px; padding:12px 14px; font-weight:700}
+  .mock-status.show{display:block; background:var(--ok-bg); border:2px solid var(--ok)}
+  .mock-callout{border:2px solid var(--warn-line); background:var(--warn-bg); color:var(--warn-ink); border-radius:10px; padding:12px 14px; margin:14px 0; overflow-wrap:anywhere}
+  .mock-callout code{overflow-wrap:anywhere; font-weight:800}
+  .mock-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; width:100%; text-align:left; min-height:64px; padding:12px 14px; border:2px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); margin-top:10px}
+  button.mock-row:hover{border-color:var(--gold)}
+  .mock-row .grow{flex:1 1 180px; min-width:0; overflow-wrap:anywhere}
+  .mock-row .sub{display:block; color:var(--muted); font-size:.95rem; overflow-wrap:anywhere}
+  .mock-badge{flex:0 0 auto; background:var(--navy); color:#fff; font-weight:800; border-radius:10px; min-width:52px; min-height:52px; display:flex; align-items:center; justify-content:center; padding:6px 8px; text-align:center}
+  .mock-badge.gold{background:var(--gold); color:#231a02}
+  .mock-badge.red{background:var(--danger)}
+  .seg{display:flex; gap:6px; flex-wrap:wrap}
+  .seg button{min-width:56px; min-height:52px; padding:8px 12px; border-radius:10px; border:2px solid var(--line); background:var(--card); color:var(--ink); font-weight:800}
+  .seg button[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+  .seg button[data-att="A"][aria-pressed="true"]{background:var(--danger); border-color:var(--danger)}
+  .seg button[data-att="T"][aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#231a02}
+  .grade-input{width:110px; min-height:54px; font:inherit; font-size:1.1rem; text-align:center; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:10px; padding:8px}
+  .mock-menu{border:2px solid var(--line); border-radius:12px; padding:8px; margin-top:10px; display:grid; gap:6px; background:var(--bg)}
+  .mock-menu button{min-height:54px; text-align:left; padding:10px 14px; border-radius:10px; border:2px solid transparent; background:var(--card); color:var(--ink); font-weight:700}
+  .mock-menu button:hover{border-color:var(--gold)}
+  .mock-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
+  .saved-ind{font-weight:800; color:var(--ok)}
+  .practice-reset-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px}
+  .practice-reset-row .saved-note{flex:1 1 220px}
   @media print{
     .top-progress,.top-progress-label,.modal-backdrop{display:none!important}
     .band{border-bottom:3px solid #000}
-    .tools,.reset-row,.back-row,.lesson-nav,.continue-row,.chips{display:none!important}
+    .tools,.reset-row,.back-row,.lesson-nav,.continue-row,.chips,.practice,.feedback-card{display:none!important}
     body{background:#fff; font-size:12pt}
     .section,.lesson-head,.checklist-card,.info-card,.progress-card{box-shadow:none; break-inside:avoid}
   }
@@ -270,6 +341,45 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+  <div class="modal">
+    <div class="modal-close-row"><span class="quiz-meta">Training feedback</span>
+    <button class="btn small ghost" id="feedback-close" type="button">Close ✕</button></div>
+    <h2 id="feedback-title">Give feedback</h2>
+    <p>Reviewing this training? Tell the IT team what is clear, what is confusing, and what should change. It takes a minute and it really helps the next new hire.</p>
+    <form id="feedback-form" novalidate>
+      <div class="fb-lesson">Lesson: <span id="feedback-lesson">General / whole training</span></div>
+      <div class="fb-field">
+        <fieldset>
+          <legend>How clear was it?</legend>
+          <div class="fb-ratings">
+            <label class="fb-rating"><input type="radio" name="fb-rating" value="Clear"> Clear</label>
+            <label class="fb-rating"><input type="radio" name="fb-rating" value="Mostly clear"> Mostly clear</label>
+            <label class="fb-rating"><input type="radio" name="fb-rating" value="Confusing"> Confusing</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="fb-field">
+        <label for="feedback-comment">Your feedback</label>
+        <textarea class="fb-input" id="feedback-comment" placeholder="What was confusing or wrong? What is missing? What worked well?"></textarea>
+      </div>
+      <div class="fb-field">
+        <label for="feedback-name">Your name (optional)</label>
+        <input class="fb-input" id="feedback-name" type="text" autocomplete="name" placeholder="Leave blank to stay anonymous">
+      </div>
+      <div class="fb-status" id="feedback-status" aria-live="polite"></div>
+      <div class="fb-actions">
+        <button class="btn gold" id="feedback-submit" type="submit">Submit feedback</button>
+        <button class="btn ghost" id="feedback-cancel" type="button">Cancel</button>
+      </div>
+    </form>
+    <div id="feedback-thanks" class="hidden">
+      <div class="fb-status show ok" style="font-size:1.12rem"><strong>Thank you!</strong> Your feedback was sent to the IT team.</div>
+      <div class="fb-actions"><button class="btn gold" id="feedback-done" type="button">Close</button></div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <p>Progress is saved in this browser on this device, so use the same device and browser to keep your checkmarks. Stuck on anything? Ask the IT team — no question is too small in your first month.</p>
 </footer>
@@ -284,6 +394,37 @@
    ============================================================ */
 
 var STORAGE_KEY = "stAnneTechTraining.v1";
+
+/* ============================================================
+   FEEDBACK ENDPOINT — paste the Apps Script web app URL here.
+   Leave empty until the script is deployed; the feedback form
+   still opens and explains that feedback is not connected yet.
+   The endpoint is fixed here on purpose — no URL parameter
+   can override it, so a crafted link can never redirect
+   feedback (which reviewers believe goes to the IT team)
+   to someone else's sheet.
+
+   Apps Script to deploy (attached to the feedback Google Sheet,
+   Deploy > Web app > Execute as: Me, Who has access: Anyone):
+
+     function doPost(e) {
+       var sheet = SpreadsheetApp.getActiveSpreadsheet()
+                     .getSheetByName("Feedback")
+                   || SpreadsheetApp.getActiveSpreadsheet()
+                     .insertSheet("Feedback");
+       if (sheet.getLastRow() === 0) {
+         sheet.appendRow(["Timestamp","Lesson","Rating",
+                          "Comment","Name","Status"]);
+       }
+       var d = JSON.parse(e.postData.contents);
+       sheet.appendRow([new Date(), d.lesson || "", d.rating || "",
+                        d.comment || "", d.name || "", "New"]);
+       return ContentService
+         .createTextOutput(JSON.stringify({ ok: true }))
+         .setMimeType(ContentService.MimeType.JSON);
+     }
+   ============================================================ */
+var FEEDBACK_ENDPOINT = "";
 
 var PHASES = [
   { id:"before", name:"Before Day One", sub:"Do these first, ideally before your first morning.", },
@@ -685,9 +826,13 @@ var LESSONS = [
 {
   id:"macbook", phase:"week", topic:"Your MacBook", mins:25,
   title:"Your MacBook — Getting Comfortable",
-  intro:"The IT team built a hands-on MacBook Air training app for St. Anne’s teachers: 10 short lessons (about 5 minutes each) with checkboxes, quick quizzes, a progress tracker, and a keyboard-shortcut cheat sheet. No sign-in; progress saves in your browser on that device. Ask the IT team for the link if you do not have it yet — and do the lessons on the same device so your progress bar follows you.",
-  keywords:"mac macbook air trackpad dock finder spotlight shortcuts screenshots",
+  intro:"The IT team built a hands-on MacBook Air training app for St. Anne’s teachers: 10 short lessons (about 5 minutes each) with checkboxes, quick quizzes, a progress tracker, and a keyboard-shortcut cheat sheet. No sign-in; progress saves in your browser on that device. Open it with the button below — and do the lessons on the same device so your progress bar follows you.",
+  keywords:"mac macbook air trackpad dock finder spotlight shortcuts screenshots training",
   sections:[
+    { h:"Open the MacBook training", paras:[
+      "This is the hands-on companion to this lesson. It opens in a new tab, so you will not lose your place here. Bookmark it — you will come back to it over your first few weeks."
+    ],
+    callout:{kind:"navy", html:"<a class=\"btn gold\" href=\"https://jgirshovich.github.io/MT/\" target=\"_blank\" rel=\"noopener\">Open the MacBook Training ↗</a><br><br><strong>jgirshovich.github.io/MT/</strong> — 10 short lessons, about 5 minutes each. Start with Lessons 1–3."}},
     { h:"The 10 Mac lessons, and a sensible pace", bullets:[
       "<strong>1. Meet your MacBook Air</strong> — trackpad, Dock, menu bar, Control Center, sleep vs. shut down",
       "<strong>2. Spotlight search</strong> — Cmd+Space, finding files/apps, quick math",
@@ -718,11 +863,12 @@ var LESSONS = [
      note:"Stephen Robles. Long deep-dive (chapters past 1 hour) for later, when you want more: Finder, gestures, shortcuts, screenshots, AirDrop, organizing folders. Not required viewing."}
   ],
   links:[
+    {label:"MacBook Training — St. Anne’s hands-on Mac lessons", url:"https://jgirshovich.github.io/MT/", note:"jgirshovich.github.io/MT/ — the IT team’s 10-lesson MacBook Air training app. Start here"},
     {label:"Apple — MacBook Air Getting Started Guide", url:"https://support.apple.com/guide/macbook-air/welcome/mac", note:"Apple’s official guide to your MacBook Air"},
     {label:"Apple — Mac User Guide", url:"https://support.apple.com/guide/mac-help/toc", note:"Searchable official help for everything on the Mac"}
   ],
   checklist:[
-    "Got the Mac training app link from the IT team and opened it",
+    "Opened the MacBook Training (jgirshovich.github.io/MT/) and bookmarked it",
     "Finished Mac Lessons 1–3 (Meet your MacBook, Spotlight, Finder)",
     "I can right-click (two fingers) and scroll (two fingers)",
     "I can find any app with Spotlight (Cmd+Space)",
@@ -1032,7 +1178,8 @@ function renderDashboard(){
   } else {
     html += '<span class="btn gold" aria-disabled="true">All lessons complete ✓</span>';
   }
-  html +=   '<span class="saved-note">Checkmarks save automatically on this device.</span>';
+  html +=   '<button class="btn ghost" data-feedback="General / whole training">Give feedback</button>';
+  html +=   '<span class="saved-note">Checkmarks save automatically on this device. Reviewing the training? The feedback button is on every lesson too.</span>';
   html +=   '</div></section>';
 
   html += '<div class="tools">';
@@ -1107,7 +1254,7 @@ function renderDashboard(){
     "FACTS: whether the grade level uses points/percentages or skills-based grading.",
     "Google: whether 2-Step Verification is required for staff, and whether recovery phone/email are school-managed.",
     "Google Classroom: whether the hire’s grade level uses it.",
-    "Mac training app: live link not verified (expected jgirshovich.github.io/mac-training) — confirm/host it, then give the hire the link; Lesson 8 tells them to ask the IT team for it.",
+    "Feedback form: deploy the Apps Script in the FEEDBACK_ENDPOINT comment at the top of this file's script, paste its web app URL into FEEDBACK_ENDPOINT, and re-upload. Until then the form opens and tells reviewers feedback is not connected yet.",
     "Videos: all 10 titles/URLs verified Dec 27, 2026. The two FACTS videos are orientation only — public FACTS teacher videos are scarce. Spot-check tone/quality if you want to be certain."
   ].forEach(function(item){ html += '<li>'+item+'</li>'; });
   html += '</ul></section>';
@@ -1121,6 +1268,7 @@ function renderDashboard(){
 
 function wireDashboard(){
   var app = document.getElementById("app");
+  wireFeedbackButtons(app);
   app.querySelectorAll("[data-open]").forEach(function(btn){
     btn.addEventListener("click", function(){ location.hash = "lesson/" + btn.getAttribute("data-open"); });
   });
@@ -1200,6 +1348,8 @@ function renderLesson(lesson){
     html += '</section>';
   });
 
+  html += practiceHtml(lesson);
+
   if(lesson.videos.length){
     html += '<section class="section"><h3>Watch — helpful videos</h3>';
     html += '<p>Videos open in a new tab, so you will not lose your place here. If a video feels slow, use the gear icon in the YouTube player to set playback speed to 1.25×.</p>';
@@ -1236,6 +1386,13 @@ function renderLesson(lesson){
     html += '<span>'+esc(item)+'</span></label>';
   });
   html += '<div class="checklist-actions" id="checklist-actions"></div>';
+  html += '</section>';
+
+  /* Feedback for this lesson */
+  html += '<section class="feedback-card" aria-label="Feedback on this lesson">';
+  html += '<div><h3>How was this lesson?</h3>';
+  html += '<p>Clear, confusing, missing something? Tell the IT team — your feedback makes this training better for the next new hire.</p></div>';
+  html += '<button class="btn" data-feedback="'+esc(lesson.title)+'">Give feedback on this lesson</button>';
   html += '</section>';
 
   /* Prev / next */
@@ -1284,6 +1441,8 @@ function refreshLessonChrome(lesson){
 
 function wireLesson(lesson){
   var app = document.getElementById("app");
+  wireFeedbackButtons(app);
+  initPractice(app);
   document.getElementById("back").addEventListener("click", function(){ location.hash = ""; });
   var finish = document.getElementById("finish");
   if(finish) finish.addEventListener("click", function(){ location.hash = ""; });
@@ -1304,6 +1463,517 @@ function wireLesson(lesson){
     btn.addEventListener("click", openPhishingQuiz);
   });
   refreshLessonChrome(lesson);
+}
+
+/* ---------------- Feedback form ---------------- */
+var feedbackLesson = "General / whole training";
+var feedbackSubmitting = false;
+var feedbackLastFocus = null;
+
+function wireFeedbackButtons(root){
+  root.querySelectorAll("[data-feedback]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      openFeedback(btn.getAttribute("data-feedback"), btn);
+    });
+  });
+}
+function feedbackStatus(kind, html){
+  var s = document.getElementById("feedback-status");
+  s.className = "fb-status show " + kind;
+  s.innerHTML = html;
+}
+function openFeedback(lesson, trigger){
+  feedbackLesson = lesson || "General / whole training";
+  feedbackLastFocus = trigger || document.activeElement;
+  document.getElementById("feedback-lesson").textContent = feedbackLesson;
+  document.getElementById("feedback-form").reset();
+  document.getElementById("feedback-form").classList.remove("hidden");
+  document.getElementById("feedback-thanks").classList.add("hidden");
+  var s = document.getElementById("feedback-status");
+  s.className = "fb-status"; s.innerHTML = "";
+  var submit = document.getElementById("feedback-submit");
+  submit.disabled = false; submit.textContent = "Submit feedback";
+  document.getElementById("feedback-modal").classList.add("open");
+  var first = document.querySelector('input[name="fb-rating"]');
+  if(first) first.focus();
+}
+function closeFeedback(){
+  if(feedbackSubmitting) return;
+  document.getElementById("feedback-modal").classList.remove("open");
+  if(feedbackLastFocus && feedbackLastFocus.focus) feedbackLastFocus.focus();
+}
+document.getElementById("feedback-close").addEventListener("click", closeFeedback);
+document.getElementById("feedback-cancel").addEventListener("click", closeFeedback);
+document.getElementById("feedback-done").addEventListener("click", closeFeedback);
+document.getElementById("feedback-modal").addEventListener("click", function(e){
+  if(e.target === this) closeFeedback();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && document.getElementById("feedback-modal").classList.contains("open")) closeFeedback();
+});
+document.getElementById("feedback-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(feedbackSubmitting) return;
+  var ratingEl = document.querySelector('input[name="fb-rating"]:checked');
+  var comment = document.getElementById("feedback-comment").value.trim();
+  var name = document.getElementById("feedback-name").value.trim();
+  if(!ratingEl){
+    feedbackStatus("warn", "<strong>One quick thing:</strong> please pick Clear, Mostly clear, or Confusing.");
+    document.querySelector('input[name="fb-rating"]').focus();
+    return;
+  }
+  if(!comment){
+    feedbackStatus("warn", "<strong>One quick thing:</strong> please type a sentence or two — what should the IT team know?");
+    document.getElementById("feedback-comment").focus();
+    return;
+  }
+  if(!FEEDBACK_ENDPOINT){
+    feedbackStatus("warn", "<strong>Feedback isn't connected yet — please tell the IT team directly.</strong> Your words were not sent or saved anywhere. The IT team (Ben and John) would still love to hear them in person or by email.");
+    return;
+  }
+  feedbackSubmitting = true;
+  var submit = document.getElementById("feedback-submit");
+  submit.disabled = true; submit.textContent = "Sending…";
+  feedbackStatus("warn", "Sending your feedback…");
+  fetch(FEEDBACK_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      lesson: feedbackLesson,
+      rating: ratingEl.value,
+      comment: comment,
+      name: name,
+      timestamp: new Date().toISOString(),
+      source: "New Employee Tech Training"
+    })
+  }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    document.getElementById("feedback-form").classList.add("hidden");
+    document.getElementById("feedback-thanks").classList.remove("hidden");
+    document.getElementById("feedback-done").focus();
+  }).catch(function(){
+    feedbackStatus("err", "<strong>Sorry — that did not send.</strong> Check your connection and try again, or tell the IT team directly. Nothing was saved.");
+  }).then(function(){
+    feedbackSubmitting = false;
+    submit.disabled = false; submit.textContent = "Submit feedback";
+  });
+});
+
+/* ---------------- Practice screens (mockups) ----------------
+   Clickable recreations in this page's own style. All names and
+   messages are made up, and nothing typed here is sent anywhere. */
+var PRACTICE = {
+  "facts-signin":     { kind:"facts", start:"signin",     label:"FACTS SIS" },
+  "facts-attendance": { kind:"facts", start:"attendance", label:"FACTS SIS" },
+  "facts-gradebook":  { kind:"facts", start:"gradebook",  label:"FACTS SIS" },
+  "gmail":            { kind:"gmail", start:"inbox",      label:"Gmail" },
+  "drive":            { kind:"drive", start:"files",      label:"Google Drive" },
+  "docs-sheets":      { kind:"drive", start:"doc",        label:"Google Drive & Docs" }
+};
+function practiceHtml(lesson){
+  var p = PRACTICE[lesson.id];
+  if(!p) return "";
+  return '<details class="practice">' +
+    '<summary><span>Practice here — try the '+p.label+' practice screen</span>' +
+    '<span class="practice-arrow" aria-hidden="true">›</span></summary>' +
+    '<div class="practice-body"><div data-practice="'+p.kind+'" data-start="'+p.start+'"></div></div>' +
+    '</details>';
+}
+function initPractice(root){
+  root.querySelectorAll("[data-practice]").forEach(function(el){
+    var kind = el.getAttribute("data-practice");
+    var start = el.getAttribute("data-start");
+    if(kind === "facts") initFactsPractice(el, start);
+    else if(kind === "gmail") initGmailPractice(el, start);
+    else if(kind === "drive") initDrivePractice(el, start);
+  });
+}
+function mockFrame(title, hint, inner){
+  return '<div class="mock">' +
+    '<div class="mock-bar"><strong>'+title+'</strong>' +
+    '<span>Practice screen — not the real site, no real information</span></div>' +
+    '<div class="mock-hint"><strong>Try it:</strong> '+hint+'</div>' +
+    '<div class="mock-screen">'+inner+'</div></div>' +
+    '<div class="practice-reset-row">' +
+    '<button class="btn small ghost" data-act="reset" type="button">↺ Reset practice screen</button>' +
+    '<span class="saved-note">Made-up names and messages only. Nothing you type here is sent or saved anywhere.</span></div>';
+}
+function mockMsg(msg){
+  if(!msg) return "";
+  if(msg.kind === "warn") return '<div class="mock-callout" role="status">'+msg.html+'</div>';
+  return '<div class="mock-status show" role="status">'+msg.html+'</div>';
+}
+
+/* ----- FACTS SIS practice ----- */
+function initFactsPractice(el, start){
+  var students = ["Maya M.","Noah N.","Sofia S.","Liam L.","Emma E.","Lucas L."];
+  var state;
+  function fresh(){
+    return { screen:start, att:{}, msg:null,
+      grades:[{name:"Math Quiz — Chapter 4", max:20, val:""},
+              {name:"Reading Response — Week 2", max:10, val:""},
+              {name:"Science Lab — Plants", max:15, val:""}] };
+  }
+  state = fresh();
+  function render(){
+    var inner = "", hint = "";
+    if(state.screen === "signin"){
+      hint = "sign in with the practice account. Notice the district code is already filled in: SA-SC.";
+      inner = '<h4>FACTS SIS — Staff Sign-In (practice)</h4>' +
+        '<div class="mock-field"><label for="pf-district">District Code</label>' +
+        '<input class="mock-input" id="pf-district" value="SA-SC" autocomplete="off"></div>' +
+        '<div class="mock-field"><label for="pf-user">Username</label>' +
+        '<input class="mock-input" id="pf-user" value="practice.teacher" autocomplete="off"></div>' +
+        '<div class="mock-field"><label for="pf-pass">Password</label>' +
+        '<input class="mock-input" id="pf-pass" type="password" value="practice" autocomplete="off"></div>' +
+        '<p><strong>Never type your real password into a practice screen.</strong> This one is already filled in for you.</p>' +
+        mockMsg(state.msg) +
+        '<div class="mock-actions"><button class="btn gold" data-act="signin" type="button">Sign In</button></div>';
+    } else if(state.screen === "home"){
+      hint = "open Attendance, mark a student tardy, then come back and open the Gradebook.";
+      inner = '<h4>Welcome, Practice Teacher</h4>' +
+        '<p>Your class: <strong>Grade 4 — Room 12 (practice)</strong>. Where would you like to go?</p>' +
+        mockMsg(state.msg) +
+        '<button class="mock-row" data-act="go-attendance" type="button"><span class="mock-badge" aria-hidden="true">✓</span>' +
+        '<span class="grow"><strong>Attendance</strong><span class="sub">Mark today\u2019s class present, absent, or tardy</span></span><span class="chev" aria-hidden="true">›</span></button>' +
+        '<button class="mock-row" data-act="go-gradebook" type="button"><span class="mock-badge gold" aria-hidden="true">A+</span>' +
+        '<span class="grow"><strong>Gradebook</strong><span class="sub">Assignments and scores for your class</span></span><span class="chev" aria-hidden="true">›</span></button>' +
+        '<div class="mock-actions"><button class="btn ghost" data-act="signout" type="button">Sign out</button></div>';
+    } else if(state.screen === "attendance"){
+      hint = "mark one student Tardy (T) and one Absent (A), then tap Fill Present and Save.";
+      inner = '<h4>Attendance — Today (practice)</h4>' +
+        '<p>Made-up students. <strong>P</strong> = Present, <strong>A</strong> = Absent, <strong>T</strong> = Tardy. Mark the exceptions first, just like the real thing.</p>';
+      students.forEach(function(name, i){
+        inner += '<div class="mock-row"><span class="grow"><strong>'+name+'</strong></span><span class="seg" role="group" aria-label="Attendance for '+name+'">';
+        ["P","A","T"].forEach(function(code){
+          var label = code === "P" ? "Present" : (code === "A" ? "Absent" : "Tardy");
+          inner += '<button type="button" data-act="att" data-i="'+i+'" data-att="'+code+'" aria-pressed="'+(state.att[i]===code)+'" aria-label="'+name+': '+label+'">'+code+'</button>';
+        });
+        inner += '</span></div>';
+      });
+      inner += mockMsg(state.msg) +
+        '<div class="mock-actions">' +
+        '<button class="btn ghost" data-act="fill" type="button">Fill Present</button>' +
+        '<button class="btn gold" data-act="save-att" type="button">Save Attendance</button>' +
+        '<button class="btn ghost" data-act="go-home" type="button">← Teacher Home</button></div>';
+    } else { /* gradebook */
+      hint = "type a grade for each assignment (watch the maximum points), then Save Grades.";
+      inner = '<h4>Gradebook — Maya M. (practice)</h4>' +
+        '<p>Entering grades for one made-up student. In the real FACTS you would work down the whole class list.</p>';
+      state.grades.forEach(function(g, i){
+        inner += '<div class="mock-row"><span class="grow"><strong>'+g.name+'</strong>' +
+          '<span class="sub">Maximum: '+g.max+' points</span></span>' +
+          '<label><input class="grade-input" type="number" min="0" max="'+g.max+'" inputmode="numeric" aria-label="Grade for '+g.name+', out of '+g.max+'" ' +
+          'data-grade="'+i+'" value="'+esc(g.val)+'" placeholder="—"></label>' +
+          '<span aria-hidden="true">/ '+g.max+'</span></div>';
+      });
+      inner += mockMsg(state.msg) +
+        '<div class="mock-actions">' +
+        '<button class="btn gold" data-act="save-grades" type="button">Save Grades</button>' +
+        '<button class="btn ghost" data-act="go-home" type="button">← Teacher Home</button></div>';
+    }
+    el.innerHTML = mockFrame("FACTS SIS practice", hint, inner);
+  }
+  el.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "reset"){ state = fresh(); render(); }
+    else if(act === "signin"){
+      var district = el.querySelector("#pf-district").value.trim().toUpperCase();
+      if(district !== "SA-SC"){
+        state.msg = {kind:"warn", html:"<strong>That district code is not St. Anne\u2019s.</strong> Ours is <code>SA-SC</code> — fix it and try again."};
+      } else { state.screen = "home"; state.msg = null; }
+      render();
+    }
+    else if(act === "signout"){ state.screen = "signin"; state.msg = null; render(); }
+    else if(act === "go-home"){ state.screen = "home"; state.msg = null; render(); }
+    else if(act === "go-attendance"){ state.screen = "attendance"; state.msg = null; render(); }
+    else if(act === "go-gradebook"){ state.screen = "gradebook"; state.msg = null; render(); }
+    else if(act === "att"){
+      var i = btn.getAttribute("data-i"), code = btn.getAttribute("data-att");
+      state.att[i] = code;
+      btn.parentNode.querySelectorAll("button").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    }
+    else if(act === "fill"){
+      students.forEach(function(_, i){ if(!state.att[i]) state.att[i] = "P"; });
+      state.msg = null; render();
+    }
+    else if(act === "save-att"){
+      var marked = students.filter(function(_, i){ return state.att[i]; }).length;
+      if(marked < students.length){
+        state.msg = {kind:"warn", html:"<strong>Not saved yet:</strong> "+(students.length-marked)+" student(s) have no mark. Mark the exceptions, then Fill Present."};
+      } else {
+        var counts = {P:0,A:0,T:0};
+        students.forEach(function(_, i){ counts[state.att[i]]++; });
+        state.msg = {kind:"ok", html:"✓ <strong>Attendance saved (practice only).</strong> "+counts.P+" present, "+counts.A+" absent, "+counts.T+" tardy. Remember: if an absent student arrives late, the front desk adjusts it to a tardy — and double-check at the end of the day."};
+      }
+      render();
+    }
+    else if(act === "save-grades"){
+      var bad = null, parts = [];
+      el.querySelectorAll("[data-grade]").forEach(function(input){
+        var i = parseInt(input.getAttribute("data-grade"), 10);
+        var g = state.grades[i];
+        g.val = input.value.trim();
+        if(g.val === "") return;
+        var n = Number(g.val);
+        if(isNaN(n) || n < 0 || n > g.max){ bad = g; return; }
+        parts.push(g.name+": "+n+"/"+g.max+" ("+Math.round(n/g.max*100)+"%)");
+      });
+      if(bad){
+        state.msg = {kind:"warn", html:"<strong>Check that grade:</strong> \u201C"+bad.name+"\u201D is out of "+bad.max+" points, so the grade must be between 0 and "+bad.max+"."};
+      } else if(!parts.length){
+        state.msg = {kind:"warn", html:"<strong>Type at least one grade first</strong> — for example, 18 out of 20 on the math quiz."};
+      } else {
+        state.msg = {kind:"ok", html:"✓ <strong>Grades saved (practice only).</strong><br>"+parts.join("<br>")+"<br>In real FACTS, assume a saved grade may be visible to parents — double-check before you save."};
+      }
+      render();
+    }
+  });
+  render();
+}
+
+/* ----- Gmail practice ----- */
+function initGmailPractice(el, start){
+  var state;
+  function fresh(){
+    return { screen:"inbox", openId:null, msg:null, spamMoved:false,
+      inbox:[
+        { id:"welcome", fromName:"The IT team", fromAddr:"it-team@stanneschool.net",
+          subject:"Welcome to St. Anne\u2019s!",
+          body:"Welcome aboard! Your school account is ready. If anything looks like a fake sign-in page, stop and ask us — no question is too small. — The IT team (Ben and John)",
+          scam:false },
+        { id:"phish", fromName:"Chris Cusack", fromAddr:"ccusack@stanneschool-secure-login.com",
+          subject:"URGENT: Verify your account today or it will be closed",
+          body:"Dear staff member, you must verify your password immediately or your account will be closed today. Click here to sign in: stanneschool-secure-login.com/verify",
+          scam:true },
+        { id:"library", fromName:"School Library", fromAddr:"library@stanneschool.net",
+          subject:"Class library books due Friday",
+          body:"Friendly reminder: your class library books are due back this Friday. Thank you!",
+          scam:false }
+      ],
+      spam:[
+        { id:"facts-mail", fromName:"FACTS SIS", fromAddr:"noreply@factsmgt.com",
+          subject:"Your FACTS account information",
+          body:"Welcome! Follow the steps in this email to set up your FACTS username and password. (This real email landed in Spam by mistake — that happens!)",
+          scam:false }
+      ] };
+  }
+  state = fresh();
+  function tabs(){
+    return '<div class="mock-tabs">' +
+      '<button class="btn small'+(state.screen==="inbox"||state.screen==="email"?"":" ghost")+'" data-act="tab-inbox" type="button">Inbox ('+state.inbox.length+')</button>' +
+      '<button class="btn small'+(state.screen==="spam"?"":" ghost")+'" data-act="tab-spam" type="button">Spam ('+state.spam.length+')</button>' +
+      '<button class="btn small gold" data-act="compose" type="button">✎ Compose</button></div>';
+  }
+  function mailRow(m){
+    return '<button class="mock-row" data-act="open" data-id="'+m.id+'" type="button">' +
+      '<span class="mock-badge'+(m.scam?" red":"")+'" aria-hidden="true">✉</span>' +
+      '<span class="grow"><strong>'+esc(m.fromName)+'</strong> <span class="sub">&lt;'+esc(m.fromAddr)+'&gt;</span>' +
+      '<span class="sub"><strong>'+esc(m.subject)+'</strong></span></span>' +
+      '<span class="chev" aria-hidden="true">›</span></button>';
+  }
+  function render(){
+    var inner = "", hint = "";
+    if(state.screen === "inbox"){
+      hint = "open the \u201CURGENT\u201D email and check the sender\u2019s actual address — then check the Spam tab.";
+      inner = '<h4>Inbox (practice)</h4>' + tabs() + mockMsg(state.msg);
+      state.inbox.forEach(function(m){ inner += mailRow(m); });
+    } else if(state.screen === "spam"){
+      hint = "a real email landed in Spam by mistake. Rescue it with Not spam.";
+      inner = '<h4>Spam (practice)</h4>' + tabs() + mockMsg(state.msg);
+      if(state.spam.length){
+        state.spam.forEach(function(m){
+          inner += '<div class="mock-row"><span class="mock-badge gold" aria-hidden="true">✉</span>' +
+            '<span class="grow"><strong>'+esc(m.fromName)+'</strong> <span class="sub">&lt;'+esc(m.fromAddr)+'&gt;</span>' +
+            '<span class="sub"><strong>'+esc(m.subject)+'</strong></span></span>' +
+            '<button class="btn small gold" data-act="not-spam" type="button">Not spam</button></div>';
+        });
+      } else {
+        inner += '<p>Spam is empty. The rescued email is back in your Inbox.</p>';
+      }
+    } else if(state.screen === "email"){
+      var m = null;
+      state.inbox.concat(state.spam).forEach(function(x){ if(x.id === state.openId) m = x; });
+      hint = "read the actual address under the name, letter by letter. Does it end in @stanneschool.net?";
+      inner = '<h4>'+esc(m.subject)+'</h4>' + tabs() +
+        '<p><strong>From:</strong> '+esc(m.fromName)+'<br>' +
+        '<strong>Actual address:</strong> <code>'+esc(m.fromAddr)+'</code></p>' +
+        (m.scam
+          ? '<div class="mock-callout"><strong>⚠ This is a scam.</strong> The name says Chris Cusack, but the actual address is <code>@stanneschool-secure-login.com</code> — not <code>@stanneschool.net</code>. It rushes you and asks you to sign in from a link. In real life: do not click — tell the IT team.</div>'
+          : '<div class="mock-callout"><strong>This address looks right.</strong> Still, the habit stands: never sign in from a link in an email — type the address yourself.</div>') +
+        '<p>'+esc(m.body)+'</p>' + mockMsg(state.msg) +
+        '<div class="mock-actions"><button class="btn ghost" data-act="tab-inbox" type="button">← Back to Inbox</button></div>';
+    } else if(state.screen === "compose"){
+      hint = "your own address goes in To, and every parent goes in Bcc — so families never see each other\u2019s addresses.";
+      inner = '<h4>New Message (practice)</h4>' + tabs() +
+        '<div class="mock-field"><label for="pg-to">To — your own school address</label>' +
+        '<input class="mock-input" id="pg-to" value="yourname@stanneschool.net" autocomplete="off"></div>' +
+        '<div class="mock-field"><label for="pg-bcc">Bcc — all the parents</label>' +
+        '<input class="mock-input" id="pg-bcc" placeholder="parent1@example.com, parent2@example.com" autocomplete="off"></div>' +
+        '<div class="mock-field"><label for="pg-subject">Subject</label>' +
+        '<input class="mock-input" id="pg-subject" value="Class update — this week" autocomplete="off"></div>' +
+        '<div class="mock-field"><label for="pg-body">Message</label>' +
+        '<textarea class="mock-input" id="pg-body" placeholder="Dear families, …"></textarea></div>' +
+        mockMsg(state.msg) +
+        '<div class="mock-actions"><button class="btn gold" data-act="send" type="button">Send (practice)</button></div>';
+    } else { /* sent */
+      hint = "that is the Bcc way. Reset the practice screen to try the Spam rescue or the scam email.";
+      inner = '<h4>✓ Practice message sent</h4>' + tabs() +
+        '<p>Nothing was really sent. In real Gmail, every parent in <strong>Bcc</strong> gets the email, you get a copy from the <strong>To</strong> line, and no family sees another family\u2019s address.</p>' +
+        '<div class="mock-actions"><button class="btn ghost" data-act="tab-inbox" type="button">← Back to Inbox</button></div>';
+    }
+    el.innerHTML = mockFrame("Gmail practice", hint, inner);
+  }
+  el.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "reset"){ state = fresh(); }
+    else if(act === "tab-inbox"){ state.screen = "inbox"; state.msg = null; }
+    else if(act === "tab-spam"){ state.screen = "spam"; state.msg = null; }
+    else if(act === "compose"){ state.screen = "compose"; state.msg = null; }
+    else if(act === "open"){ state.openId = btn.getAttribute("data-id"); state.screen = "email"; state.msg = null; }
+    else if(act === "not-spam"){
+      var rescued = state.spam.shift();
+      if(rescued) state.inbox.unshift(rescued);
+      state.msg = {kind:"ok", html:"✓ <strong>Moved to Inbox.</strong> Marking Not spam also teaches Gmail to let that sender through next time. Check the Inbox tab — it is at the top."};
+    }
+    else if(act === "send"){
+      var bcc = el.querySelector("#pg-bcc").value.trim();
+      var to = el.querySelector("#pg-to").value.trim();
+      if(!bcc){
+        state.msg = {kind:"warn", html:"<strong>Parents go in Bcc.</strong> Type a practice parent address in the Bcc box (for example parent1@example.com), keep your own address in To, then Send."};
+        render(); return;
+      }
+      if(to.indexOf("@stanneschool.net") === -1){
+        state.msg = {kind:"warn", html:"<strong>Your own school address goes in To</strong> — that is how you get a copy. Parents stay hidden in Bcc."};
+        render(); return;
+      }
+      state.screen = "sent"; state.msg = null;
+    }
+    render();
+  });
+  render();
+}
+
+/* ----- Google Drive practice ----- */
+function initDrivePractice(el, start){
+  var state, saveTimer = null;
+  function fresh(){
+    return { screen:start, menu:false, fileMenu:false, versions:false, msg:null,
+      docText:"Dear families,\n\nWelcome to our class! This is a practice letter. Type here and watch the Saved indicator — Google Docs saves itself, there is no Save button.",
+      files:[
+        { name:"Parent Letter — Practice", type:"Doc" },
+        { name:"2026-27 / Lesson Plans", type:"Folder" },
+        { name:"Reading Groups", type:"Sheet" },
+        { name:"Welcome Slides", type:"Slides" }
+      ] };
+  }
+  state = fresh();
+  function badge(type){
+    var map = { Doc:"Doc", Sheet:"Sheet", Folder:"Folder", Slides:"Slides" };
+    return '<span class="mock-badge'+(type==="Folder"?" gold":"")+'" aria-hidden="true">'+map[type]+'</span>';
+  }
+  function render(){
+    var inner = "", hint = "";
+    if(state.screen === "files"){
+      hint = "tap + New and create a Doc — then open the Parent Letter and look for File → Version history.";
+      inner = '<h4>My Drive (practice)</h4>' +
+        '<div class="mock-actions" style="margin-top:0">' +
+        '<button class="btn gold" data-act="new" type="button" aria-expanded="'+state.menu+'">+ New</button></div>';
+      if(state.menu){
+        inner += '<div class="mock-menu" role="menu" aria-label="Create new">' +
+          '<button data-act="new-doc" type="button">New Doc — a letter or document</button>' +
+          '<button data-act="new-sheet" type="button">New Sheet — a list or numbers</button>' +
+          '<button data-act="new-folder" type="button">New Folder — organize files</button></div>';
+      }
+      inner += mockMsg(state.msg);
+      state.files.forEach(function(f, i){
+        inner += '<button class="mock-row" data-act="open-file" data-i="'+i+'" type="button">' + badge(f.type) +
+          '<span class="grow"><strong>'+esc(f.name)+'</strong><span class="sub">'+f.type+' · practice file</span></span>' +
+          '<span class="chev" aria-hidden="true">›</span></button>';
+      });
+    } else { /* doc */
+      hint = "type in the letter and watch it save itself. Then open File → Version history.";
+      inner = '<h4>Parent Letter — Practice</h4>' +
+        '<p><span class="saved-ind" id="pd-saved">Saved ✓</span> <span class="sub" style="color:var(--muted)">— no Save button needed, Docs saves as you type.</span></p>' +
+        '<div class="mock-actions" style="margin-top:0">' +
+        '<button class="btn small ghost" data-act="file-menu" type="button" aria-expanded="'+state.fileMenu+'">File ▾</button>' +
+        '<button class="btn small ghost" data-act="back-files" type="button">← Back to My Drive</button></div>';
+      if(state.fileMenu){
+        inner += '<div class="mock-menu" role="menu" aria-label="File menu">' +
+          '<button data-act="version-history" type="button">Version history → See version history</button>' +
+          '<button data-act="make-copy" type="button">Make a copy</button></div>';
+      }
+      if(state.versions){
+        inner += '<div class="mock-callout"><strong>Version history (practice)</strong><br>' +
+          '• Today, 9:41 AM — current version<br>• Yesterday, 3:15 PM — earlier draft<br>' +
+          '<span style="display:inline-block;margin-top:10px"><button class="btn small gold" data-act="restore" type="button">Restore yesterday\u2019s draft</button></span></div>';
+      }
+      inner += mockMsg(state.msg) +
+        '<div class="mock-field"><label for="pd-text">Document text</label>' +
+        '<textarea class="mock-input" id="pd-text" style="min-height:170px">'+esc(state.docText)+'</textarea></div>';
+    }
+    el.innerHTML = mockFrame("Google Drive practice", hint, inner);
+    var ta = el.querySelector("#pd-text");
+    if(ta){
+      ta.addEventListener("input", function(){
+        state.docText = ta.value;
+        var ind = el.querySelector("#pd-saved");
+        if(ind) ind.textContent = "Saving…";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function(){
+          var ind2 = el.querySelector("#pd-saved");
+          if(ind2) ind2.textContent = "Saved ✓";
+        }, 700);
+      });
+    }
+  }
+  el.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if(!btn) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "reset"){ clearTimeout(saveTimer); state = fresh(); }
+    else if(act === "new"){ state.menu = !state.menu; state.msg = null; }
+    else if(act === "new-doc"){
+      state.files.unshift({ name:"Untitled practice Doc", type:"Doc" });
+      state.menu = false; state.screen = "doc"; state.fileMenu = false; state.versions = false;
+      state.msg = {kind:"ok", html:"✓ <strong>New Doc created (practice).</strong> It is already in My Drive and saving itself."};
+    }
+    else if(act === "new-sheet"){
+      state.files.unshift({ name:"Untitled practice Sheet", type:"Sheet" });
+      state.menu = false;
+      state.msg = {kind:"ok", html:"✓ <strong>New Sheet created (practice)</strong> — it is at the top of your file list."};
+    }
+    else if(act === "new-folder"){
+      state.files.unshift({ name:"New practice Folder", type:"Folder" });
+      state.menu = false;
+      state.msg = {kind:"ok", html:"✓ <strong>New Folder created (practice)</strong> — folders like \u201C2026-27 / Parent Letters\u201D keep May-you sane."};
+    }
+    else if(act === "open-file"){
+      var f = state.files[parseInt(btn.getAttribute("data-i"), 10)];
+      if(f && f.type === "Doc"){ state.screen = "doc"; state.fileMenu = false; state.versions = false; state.msg = null; }
+      else if(f){ state.msg = {kind:"ok", html:"That is a practice "+f.type+" (\u201C"+esc(f.name)+"\u201D). Open the <strong>Parent Letter — Practice</strong> Doc to try autosave and Version history."}; }
+    }
+    else if(act === "back-files"){ state.screen = "files"; state.msg = null; }
+    else if(act === "file-menu"){ state.fileMenu = !state.fileMenu; }
+    else if(act === "version-history"){ state.fileMenu = false; state.versions = true; state.msg = null; }
+    else if(act === "make-copy"){
+      state.fileMenu = false;
+      state.msg = {kind:"ok", html:"✓ <strong>Copy made (practice).</strong> In real Drive it appears in My Drive as \u201CCopy of …\u201D."};
+    }
+    else if(act === "restore"){
+      state.docText = "Dear families,\n\nWelcome! (This is yesterday\u2019s earlier draft, restored from Version history — practice only.)";
+      state.versions = false;
+      state.msg = {kind:"ok", html:"✓ <strong>Earlier version restored (practice).</strong> Nothing is truly lost in Google Docs — Version history is your time machine."};
+    }
+    render();
+  });
+  render();
 }
 
 /* ---------------- Phishing practice quiz ---------------- */
